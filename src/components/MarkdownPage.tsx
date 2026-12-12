@@ -5,6 +5,7 @@ import { HeroTemplate } from "./templates/HeroTemplate";
 import { AboutTemplate } from "./templates/AboutTemplate";
 import { BlogListTemplate } from "./templates/BlogListTemplate";
 import { ProjectsListTemplate } from "./templates/ProjectsListTemplate";
+import { ToolsListTemplate } from "./templates/ToolsListTemplate";
 import { BlogPostTemplate } from "./templates/BlogPostTemplate";
 import { ProjectPostTemplate } from "./templates/ProjectPostTemplate";
 
@@ -14,6 +15,7 @@ const TEMPLATES: Record<string, React.ComponentType<{ content: PageContent }>> =
   about: AboutTemplate,
   "blog-list": BlogListTemplate,
   "projects-list": ProjectsListTemplate,
+  "tools-list": ToolsListTemplate,
   "blog-post": BlogPostTemplate,
   "project-post": ProjectPostTemplate,
 };

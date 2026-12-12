@@ -45,6 +45,7 @@ Current templates registered in the system:
 - **`about`** - About page with intro text and value cards with icons
 - **`blog-list`** - Blog listing page that loads and displays all blog posts
 - **`projects-list`** - Projects listing page that loads and displays all projects
+- **`tools-list`** - Lists every public repo with GitHub Pages enabled, fetched live from the GitHub API
 
 ### Post Templates (for content/blog-posts/ and content/projects/)
 - **`blog-post`** - Individual blog post with title, date, tags, and markdown content

@@ -8,6 +8,7 @@ const navItems = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
+  { name: "Tools", href: "/tools" },
   { name: "Blog", href: "/blog" },
 ];
 
