@@ -1,8 +1,4 @@
-import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useParams, Link, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { loadProjectSubPageVariant, loadProject, getProjectVariants } from "@/lib/posts";
 import { ProjectSubPageTemplate } from "@/components/templates/ProjectSubPageTemplate";
@@ -86,49 +82,23 @@ const ProjectSubPage = () => {
 
   if (!slug || !subpage) {
     return (
-      <div className="min-h-screen">
-        <Navigation />
-        <div className="container mx-auto px-4 pt-24 text-center">
-          <h1 className="text-3xl font-bold mb-4">Page Not Found</h1>
-          <Link to="/projects">
-            <Button variant="outline">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Projects
-            </Button>
-          </Link>
-        </div>
-        <Footer />
-      </div>
+      <>
+        <div><Link className="rv-link" to="/projects">← Back to Projects</Link></div>
+        <h1 className="rv-display">Page not found</h1>
+      </>
     );
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen">
-        <Navigation />
-        <div className="container mx-auto px-4 pt-24 text-center">
-          <p className="text-lg text-muted-foreground">Loading...</p>
-        </div>
-        <Footer />
-      </div>
-    );
+    return <p className="note">Loading...</p>;
   }
 
   if (error || !content) {
     return (
-      <div className="min-h-screen">
-        <Navigation />
-        <div className="container mx-auto px-4 pt-24 text-center">
-          <h1 className="text-3xl font-bold mb-4">Page Not Found</h1>
-          <Link to={`/projects/${slug}`}>
-            <Button variant="outline">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Project
-            </Button>
-          </Link>
-        </div>
-        <Footer />
-      </div>
+      <>
+        <div><Link className="rv-link" to={`/projects/${slug}`}>← Back to project</Link></div>
+        <h1 className="rv-display">Page not found</h1>
+      </>
     );
   }
 
@@ -139,25 +109,15 @@ const ProjectSubPage = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      <div className="container mx-auto px-4 pt-20 max-w-4xl">
-        <Link to={`/projects/${slug}`}>
-          <Button variant="ghost" className="mb-6">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to {getParentTitle()}
-          </Button>
-        </Link>
-      </div>
+    <>
+      <div><Link className="rv-link" to={`/projects/${slug}`}>← Back to {getParentTitle()}</Link></div>
       <ProjectSubPageTemplate
         content={content}
-        projectSlug={slug}
         variants={variants}
         currentVariant={currentVariant}
         onVariantChange={handleVariantChange}
       />
-      <Footer />
-    </div>
+    </>
   );
 };
 

@@ -79,27 +79,11 @@ export const DynamicPost = ({ type, slug }: DynamicPostProps) => {
   }, [type, slug]);
 
   if (loading) {
-    return (
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-lg text-muted-foreground">Loading...</p>
-          </div>
-        </div>
-      </section>
-    );
+    return <p className="note">Loading...</p>;
   }
 
   if (error || !content) {
-    return (
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-lg text-red-500">{error || "Failed to load content"}</p>
-          </div>
-        </div>
-      </section>
-    );
+    return <p className="note error" role="alert">{error || "Failed to load content"}</p>;
   }
 
   const Template = type === "blog" ? BlogPostTemplate : ProjectPostTemplate;

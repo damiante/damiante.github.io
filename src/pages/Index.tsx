@@ -1,15 +1,5 @@
-import { Navigation } from "@/components/Navigation";
-import { Hero } from "@/components/Hero";
-import { Footer } from "@/components/Footer";
+import { MarkdownPage } from "@/components/MarkdownPage";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen">
-      <Navigation />
-      <Hero />
-      <Footer />
-    </div>
-  );
-};
+const Index = () => <MarkdownPage pageName="home" />;
 
 export default Index;

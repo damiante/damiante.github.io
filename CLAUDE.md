@@ -6,7 +6,7 @@ This repository contains a **custom static site generator** built with **React +
 
 ### Build System
 - **Frontend**: React 18 + TypeScript + Vite
-- **Styling**: Tailwind CSS with shadcn/ui components
+- **Styling**: [Neon Riviera](https://github.com/damiante/design/tree/v1.0.0/neon-riviera) design system, loaded from a CDN
 - **Markdown Processing**: `gray-matter` for frontmatter parsing, `react-markdown` with `remark-gfm` and `rehype-raw` for rendering
 - **Routing**: React Router DOM with client-side routing
 - **Deployment**: GitHub Actions → GitHub Pages (on push to `master`)
@@ -52,7 +52,8 @@ This means the site is technically a **Single Page Application (SPA)** that dyna
 │   │   ├── DynamicPost.tsx        # Renders blog/project posts
 │   │   ├── Navigation.tsx         # Site navigation
 │   │   ├── Footer.tsx             # Site footer
-│   │   └── ui/                    # shadcn/ui components
+│   │   ├── Layout.tsx             # Page shell: nav, main, footer
+│   │   └── templates/             # One template per page type
 │   ├── lib/
 │   │   ├── markdown.ts            # Markdown parsing utilities
 │   │   └── posts.ts               # Content loading functions
@@ -64,8 +65,7 @@ This means the site is technically a **Single Page Application (SPA)** that dyna
 │   │   ├── ProjectPost.tsx        # Individual project
 │   │   └── ProjectSubPage.tsx     # Project sub-pages
 │   ├── App.tsx                    # Router configuration
-│   └── index.css                  # Global styles + CSS variables
-├── tailwind.config.ts             # Tailwind configuration
+│   └── index.css                  # Layout + markdown styles
 ├── vite.config.ts                 # Vite build configuration
 └── package.json                   # Dependencies and scripts
 ```
@@ -198,25 +198,13 @@ GitHub Actions deployment:
 
 ## 🎨 Styling System
 
-### Tailwind + CSS Variables
-- **Config**: [tailwind.config.ts](tailwind.config.ts)
-- **Global styles**: [src/index.css](src/index.css)
-- **Theme system**: CSS custom properties in `:root` and `.dark` classes
-- **Dark mode**: Class-based (`class` strategy in Tailwind config)
+UI follows https://github.com/damiante/design/tree/v1.0.0/neon-riviera. Read its README and the component READMEs before changing UI. Load it from the CDN at the pinned tag, never copy its files in. Use its CSS variables only; never hard-code colours. Every page must work in data-theme day and night.
 
-### Customizing Styles
-Colors and fonts are centralized using CSS variables:
-
-1. **Colors**: Edit CSS variables in [src/index.css](src/index.css) (search for `:root` and `.dark`)
-   - Variables like `--background`, `--foreground`, `--primary`, etc.
-   - Dark mode variants in `.dark` selector
-
-2. **Typography**: Edit Tailwind config or global CSS
-   - Font families defined in [src/index.css](src/index.css)
-   - Prose styles (markdown rendering) use `@tailwindcss/typography`
-
-3. **Component styles**: shadcn/ui components in [src/components/ui/](src/components/ui/)
-   - Configured via [components.json](components.json)
+- **Loading**: stylesheet links in [index.html](index.html). To upgrade, change the tag there and in this file.
+- **Hero art**: `public/images/pool.webp`, the same in both themes, set in [src/components/Hero.tsx](src/components/Hero.tsx)
+- **Components**: use the `rv-*` class markup in JSX
+- **Own CSS**: [src/index.css](src/index.css) holds only page layout and `.prose` (rendered markdown)
+- **Theme**: `<html data-theme="day|night">`, set before first paint by the script in `index.html`, then managed by `next-themes` in [src/components/ThemeProvider.tsx](src/components/ThemeProvider.tsx)
 
 ## 🚀 Development Workflow
 
@@ -258,7 +246,7 @@ npm install -D <package>      # Add dev dependency
 3. Update [src/components/Navigation.tsx](src/components/Navigation.tsx) if needed
 
 ### Modifying Markdown Rendering
-Edit [src/components/DynamicPost.tsx](src/components/DynamicPost.tsx):
+Edit [src/components/Markdown.tsx](src/components/Markdown.tsx), and `.prose` in [src/index.css](src/index.css):
 - Change `ReactMarkdown` component props
 - Add/remove remark/rehype plugins
 - Customize component renderers (e.g., custom code blocks, headings)
@@ -322,8 +310,7 @@ Supported via `remark-gfm` and `rehype-raw`:
 - Verify [scripts/generate-rss.ts](scripts/generate-rss.ts) runs without errors
 
 ### Styling issues
-- Check CSS variable definitions in [src/index.css](src/index.css)
-- Verify Tailwind classes are not being purged (check `content` in [tailwind.config.ts](tailwind.config.ts))
+- Check the design system stylesheets load from `cdn.jsdelivr.net`
 - Check browser console for CSS errors
 - Clear Vite cache: `rm -rf node_modules/.vite`
 
@@ -339,8 +326,7 @@ Supported via `remark-gfm` and `rehype-raw`:
 - [React Router Documentation](https://reactrouter.com/)
 - [gray-matter](https://github.com/jonschlinkert/gray-matter)
 - [react-markdown](https://github.com/remarkjs/react-markdown)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
+- [Neon Riviera](https://github.com/damiante/design/tree/v1.0.0/neon-riviera)
 
 ## 🎯 Project-Specific Conventions
 
@@ -357,7 +343,7 @@ Supported via `remark-gfm` and `rehype-raw`:
 ### Code Style
 - TypeScript with strict mode
 - React functional components + hooks
-- Tailwind for styling (avoid inline styles)
+- Neon Riviera classes and tokens for styling (avoid inline styles)
 - ESLint configured (run `npm run lint`)
 
 ---

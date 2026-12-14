@@ -41,8 +41,8 @@ photos:
 Current templates registered in the system:
 
 ### Page Templates (for content/pages/)
-- **`hero`** - Landing page hero section with title, subtitle, image, and button
-- **`about`** - About page with intro text and value cards with icons
+- **`hero`** - Landing page hero section with title over the scene, then image, subtitle, and button
+- **`about`** - About page with intro text and value cards
 - **`blog-list`** - Blog listing page that loads and displays all blog posts
 - **`projects-list`** - Projects listing page that loads and displays all projects
 - **`tools-list`** - Lists every public repo with GitHub Pages enabled, fetched live from the GitHub API
@@ -72,8 +72,7 @@ template: "about"
 title: "About"
 intro: "I'm a creator at the intersection..."
 values:
-  - icon: "Leaf"
-    title: "Sustainable"
+  - title: "Sustainable"
     description: "Creating solutions..."
 ---
 ```

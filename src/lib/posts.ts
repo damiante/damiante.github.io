@@ -290,30 +290,19 @@ export async function loadProjectSubPage(projectSlug: string, subPageSlug: strin
   return null;
 }
 
+// Bundled with the app (eager) so moving between sections never waits on a download
+const pageModules = import.meta.glob<string>(['../../content/pages/*.md', '!**/README.md'], {
+  eager: true,
+  query: '?raw',
+  import: 'default'
+});
+
 /**
  * Load page content from the content/pages directory
  */
-export async function loadPageContent(pageName: string): Promise<PageContent | null> {
-  const modules = import.meta.glob('../../content/pages/*.md', {
-    eager: false,
-    query: '?raw',
-    import: 'default'
-  });
-
-  for (const path in modules) {
-    const filename = path.split('/').pop() || '';
-    if (filename === `${pageName}.md`) {
-      try {
-        const module = await modules[path]() as string;
-        return parsePageContent(module);
-      } catch (error) {
-        console.error(`Failed to load page content: ${pageName}`, error);
-        return null;
-      }
-    }
-  }
-
-  return null;
+export function loadPageContent(pageName: string): PageContent | null {
+  const page = pageModules[`../../content/pages/${pageName}.md`];
+  return page ? parsePageContent(page) : null;
 }
 
 /**

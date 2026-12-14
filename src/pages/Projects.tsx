@@ -1,15 +1,5 @@
-import { Navigation } from "@/components/Navigation";
-import { Projects } from "@/components/Projects";
-import { Footer } from "@/components/Footer";
+import { MarkdownPage } from "@/components/MarkdownPage";
 
-const ProjectsPage = () => {
-  return (
-    <div className="min-h-screen">
-      <Navigation />
-      <Projects />
-      <Footer />
-    </div>
-  );
-};
+const ProjectsPage = () => <MarkdownPage pageName="projects" />;
 
 export default ProjectsPage;

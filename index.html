@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +15,15 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Damian Testa - Blog & Projects" />
     <meta name="twitter:description" content="Thoughts on technology, projects, and personal learnings" />
+
+    <!-- Sets the theme before first paint. ThemeProvider.tsx takes over from there; light/dark are values saved by the old theme. -->
+    <script>
+      document.documentElement.dataset.theme =
+        { day: 'day', light: 'day', night: 'night', dark: 'night' }[localStorage.theme] ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/damiante/design@v1.0.0/neon-riviera/tokens.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/damiante/design@v1.0.0/neon-riviera/components/bundle.css" />
   </head>
 
   <body>

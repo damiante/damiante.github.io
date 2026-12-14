@@ -73,9 +73,9 @@ export function formatDate(dateString: string): string {
     return 'Invalid Date';
   }
 
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString('en-GB', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
   });
 }

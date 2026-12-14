@@ -1,125 +1,61 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Page layout, plus the few things Neon Riviera lacks (prose, mostly).
+   Colours, fonts and components come from the design system linked in index.html.
+   Tokens only here: never a hard-coded colour. */
 
-/* ============================================================================
-   THEME CONFIGURATION - Edit colors, fonts, and styles here
-   ============================================================================
+[data-theme="night"] { color-scheme: dark; }
+/* Keeps the page from shifting sideways between short and long sections */
+html { scrollbar-gutter: stable; }
 
-   This section contains all theme variables for the site. You can easily
-   customize the appearance by modifying the HSL color values below.
-   All colors use HSL format: hsl(hue saturation% lightness%)
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-   To change fonts, modify the font-family in the tailwind.config.ts file.
-*/
+/* Layout */
+.page, .stack { display: flex; flex-direction: column; gap: var(--space-6); }
+.page { max-width: var(--page-max); min-height: 100vh; margin: 0 auto; padding: var(--space-7); box-sizing: border-box; }
+.page > main { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
+.note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.error { color: var(--accent-text); }
+.photo { display: block; width: 100%; height: auto; }
+.theme-switch { width: 150px; }
+.footer { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.footer .rv-link { min-height: var(--control-height); }
 
-@layer base {
-  :root {
-    /* Solarpunk Earth Tones */
-    --background: 38 40% 95%;
-    --foreground: 95 40% 15%;
+/* Cards that are one big link: the foot link covers the whole card */
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.rv-card:hover > .rv-card__foot .card-link { text-decoration: underline; text-underline-offset: 4px; }
+.rv-card__title { overflow-wrap: break-word; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-    --card: 38 35% 97%;
-    --card-foreground: 95 40% 15%;
+/* Rendered markdown */
+.prose { min-width: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); overflow-wrap: break-word; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table { margin: var(--space-4) 0; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { margin: var(--space-7) 0 var(--space-3); line-height: 1.2; font-weight: 500; color: var(--ink); }
+.prose h1 { font-size: 36px; line-height: 1; font-weight: 300; }
+.prose h2 { font-size: 21px; }
+.prose h3 { font-size: 18px; }
+.prose h4, .prose h5, .prose h6 { font-size: 15px; }
+.prose a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { font-weight: 600; color: var(--ink); }
+.prose ul, .prose ol { padding-left: var(--space-6); }
+.prose li { margin: var(--space-2) 0; }
+.prose li::marker { color: var(--accent-2-text); }
+.prose img { display: block; margin: var(--space-3) 0; max-width: 100%; height: auto; border: 1px solid var(--frame); box-sizing: border-box; }
+.prose blockquote { margin-inline: 0; padding-left: var(--space-4); border-left: 1px solid var(--rule); }
+.prose code { padding: 0 var(--space-1); background: var(--track); font-family: ui-monospace, monospace; font-size: 13.5px; color: var(--ink); }
+.prose pre { padding: var(--space-4); overflow-x: auto; background: var(--surface); border: 1px solid var(--line); }
+.prose pre code { padding: 0; background: none; }
+.prose hr { height: 1px; margin: var(--space-6) 0; border: 0; background: var(--line); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); text-align: left; }
+.prose th { font-weight: 600; color: var(--ink); }
 
-    --popover: 38 35% 97%;
-    --popover-foreground: 95 40% 15%;
-
-    /* Forest Green Primary */
-    --primary: 95 50% 25%;
-    --primary-foreground: 38 40% 95%;
-
-    /* Ocean Blue Secondary */
-    --secondary: 195 40% 45%;
-    --secondary-foreground: 38 40% 95%;
-
-    /* Beige Muted */
-    --muted: 38 30% 88%;
-    --muted-foreground: 95 20% 40%;
-
-    /* Accent - Warm Glow */
-    --accent: 35 60% 70%;
-    --accent-foreground: 95 40% 15%;
-
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 38 40% 95%;
-
-    --border: 38 25% 85%;
-    --input: 38 25% 85%;
-    --ring: 95 50% 25%;
-
-    --radius: 0.75rem;
-
-    /* Custom Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(195 40% 45% / 0.1), hsl(95 50% 25% / 0.1));
-    --gradient-card: linear-gradient(180deg, hsl(38 35% 97%), hsl(38 30% 94%));
-    
-    /* Shadows with natural glow */
-    --shadow-soft: 0 4px 20px hsl(95 50% 25% / 0.08);
-    --shadow-glow: 0 0 30px hsl(195 40% 45% / 0.15);
-    
-    /* Transitions */
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 38 40% 96%;
-    --sidebar-foreground: 95 40% 20%;
-    --sidebar-primary: 95 50% 25%;
-    --sidebar-primary-foreground: 38 40% 95%;
-    --sidebar-accent: 38 30% 90%;
-    --sidebar-accent-foreground: 95 40% 20%;
-    --sidebar-border: 38 25% 85%;
-    --sidebar-ring: 95 50% 25%;
-  }
-
-  .dark {
-    --background: 95 30% 10%;
-    --foreground: 38 40% 95%;
-
-    --card: 95 25% 12%;
-    --card-foreground: 38 40% 95%;
-
-    --popover: 95 25% 12%;
-    --popover-foreground: 38 40% 95%;
-
-    --primary: 195 45% 55%;
-    --primary-foreground: 95 30% 10%;
-
-    --secondary: 95 30% 20%;
-    --secondary-foreground: 38 40% 95%;
-
-    --muted: 95 20% 18%;
-    --muted-foreground: 38 20% 70%;
-
-    --accent: 35 50% 60%;
-    --accent-foreground: 95 30% 10%;
-
-    --destructive: 0 60% 45%;
-    --destructive-foreground: 38 40% 95%;
-
-    --border: 95 20% 22%;
-    --input: 95 20% 22%;
-    --ring: 195 45% 55%;
-
-    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.3);
-    --shadow-glow: 0 0 30px hsl(195 45% 55% / 0.2);
-
-    --sidebar-background: 95 30% 12%;
-    --sidebar-foreground: 38 30% 85%;
-    --sidebar-primary: 195 45% 55%;
-    --sidebar-primary-foreground: 95 30% 10%;
-    --sidebar-accent: 95 20% 18%;
-    --sidebar-accent-foreground: 38 30% 85%;
-    --sidebar-border: 95 20% 22%;
-    --sidebar-ring: 195 45% 55%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+@media (max-width: 640px) {
+  .page { padding: var(--space-5); }
+  .rv-nav { row-gap: 0; }
+  .rv-nav .rv-nav__links { order: 1; width: 100%; justify-content: space-between; column-gap: var(--space-2); }
+  .grid, .split { grid-template-columns: minmax(0, 1fr); }
+  .rv-display { font-size: 44px; overflow-wrap: break-word; }
 }
