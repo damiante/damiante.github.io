@@ -11,13 +11,14 @@ interface Repo {
   name: string;
   description: string | null;
   has_pages: boolean;
+  topics: string[];
 }
 
 const loadTools = async (): Promise<Repo[]> => {
   const res = await fetch(REPOS_URL);
   if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
   const repos: Repo[] = await res.json();
-  return repos.filter((repo) => repo.has_pages && repo.name !== THIS_REPO);
+  return repos.filter((repo) => repo.has_pages && repo.name !== THIS_REPO && !repo.topics.includes("unlisted"));
 };
 
 interface ToolsListTemplateProps {
